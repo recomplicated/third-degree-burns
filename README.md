@@ -6,8 +6,10 @@ with [xboxrecomp](https://github.com/sp00nznet/xboxrecomp)
 (with fixes, on [a fork](https://github.com/rtaranu/xboxrecomp)), drawing
 with a Vulkan renderer.
 
-Status: builds; boots through the intro movies on the Vulkan renderer.
-Menus and races not tried yet.
+Status: playable. In a first 12-minute windowed session it booted through
+the intro movies to the menus and played a few races on two tracks, on the
+Vulkan renderer at the console's 60 fps. Split-screen, the other
+modes and saving are not tried yet.
 
 It shares its toolkit fork, renderer and tools with
 [Shrapnel Prison](https://github.com/rtaranu/shrapnel-prison). It starts
