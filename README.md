@@ -78,7 +78,7 @@ Then:
 
 Saves go to `saves\bo3`, an emulated Xbox hard disk.
 
-The bring-up playbook is `common/static-cling/docs/recomp-playbook.md`.
+The bring-up playbook is `common/static-cling/docs/playbook/README.md`.
 
 ## License
 
