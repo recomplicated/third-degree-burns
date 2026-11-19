@@ -46,5 +46,20 @@
  {
   "start": "0x003641DB",
   "note": "XPP XID input-report completion callback, set as a transfer completion routine; reached only indirectly. Follows a ret 8, not inside any function. (From sp00nznet/burnout3.)"
+ },
+ {
+  "start": "0x000B0AA0",
+  "not_function": true,
+  "note": "Jump table of the function before it (0x000B0A56, 0x000B0A63, ...) decoded as a function; its 'outsb' was an UNIMPL in the first regen."
+ },
+ {
+  "start": "0x000FED8E",
+  "not_function": true,
+  "note": "gap_prologue on 'mov edi, edi' followed by a jump table (0x000FED8B, 0x000FED88, ...); its 'str' was an UNIMPL in the first regen."
+ },
+ {
+  "start": "0x00184BCA",
+  "not_function": true,
+  "note": "gap_prologue on 'mov edi, edi' followed by the jump table of sub_00184AD0 (0x00184B7E, 0x00184BC2); its 'jle' left 0x00184C19 unresolved in the first regen."
  }
 ]
