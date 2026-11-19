@@ -6,7 +6,8 @@ with [xboxrecomp](https://github.com/sp00nznet/xboxrecomp)
 (with fixes, on [a fork](https://github.com/rtaranu/xboxrecomp)), drawing
 with a Vulkan renderer.
 
-Status: project skeleton; not built yet.
+Status: builds; boots through the intro movies on the Vulkan renderer.
+Menus and races not tried yet.
 
 It shares its toolkit fork, renderer and tools with
 [Shrapnel Prison](https://github.com/rtaranu/shrapnel-prison). It starts
