@@ -239,6 +239,15 @@ int main(int argc, char **argv)
         _putenv_s("RECOMP_FLIP_PACING", "1");
     if (!getenv("RECOMP_VBLANK") && strcmp(getenv("RECOMP_FLIP_PACING"), "0"))
         _putenv_s("RECOMP_VBLANK", "paced");
+    /* Paced (RECOMP_VBLANK and RECOMP_FLIP_PACING set), the NV2A ack thread
+     * sleeps between kickoffs: 24% -> 7% of a core at 60 fps, no cost.
+     * Unpaced it stays polling. Needs a toolkit with RECOMP_ACK_SLEEP;
+     * RECOMP_ACK_SLEEP=0 turns it off. */
+    if (!getenv("RECOMP_ACK_SLEEP")) {
+        const char *v = getenv("RECOMP_VBLANK"), *f = getenv("RECOMP_FLIP_PACING");
+        if (v && *v && strcmp(v, "0") && f && *f && strcmp(f, "0"))
+            _putenv_s("RECOMP_ACK_SLEEP", "1");
+    }
     /* The attract-mode trailer's stream voice runs dry in about half of all
      * runs; under xemu's rule for an empty segment list it then drops out at
      * every packet to the end of the movie. */
