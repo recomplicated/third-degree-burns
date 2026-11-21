@@ -41,6 +41,7 @@
 #include "xbox_memory_layout.h"
 #include "usb/ohci.h"
 #include "xr_debug.h"
+#include "xr_defaults.h"
 
 /* RECOMP_TLS is required: the runtime defines these thread-local, and a plain
  * extern resolves to the image's TLS template rather than this thread's copy. */
@@ -196,58 +197,17 @@ int main(int argc, char **argv)
     printf("=== Burnout 3: Takedown (Xbox) - Static Recompilation ===\n");
     printf("Game dir: %s\n", game_dir);
 
-    /* Hardware defaults, as in Shrapnel Prison. Set any of these yourself to
-     * override. The DSP doorbell (RECOMP_APU_DSP_ACK) is left to the
-     * toolkit, which finds it. */
-    if (!getenv("RECOMP_AC97_READY"))
-        _putenv_s("RECOMP_AC97_READY", "1");
-    if (!getenv("RECOMP_USB"))
-        _putenv_s("RECOMP_USB", "1");
     /* Two pads, for the split-screen modes. */
-    if (!getenv("RECOMP_USB_PADS"))
-        _putenv_s("RECOMP_USB_PADS", "2");
-    /* The software NV2A: without it nothing is drawn. RECOMP_PB_EXEC=0 turns
-     * it off (the runtime tests only for presence) for faster boot tracing. */
-    if (!getenv("RECOMP_PB_EXEC"))
-        _putenv_s("RECOMP_PB_EXEC", "1");
-    else if (!strcmp(getenv("RECOMP_PB_EXEC"), "0"))
-        _putenv_s("RECOMP_PB_EXEC", "");
-    /* The one-CPU DISPATCH gate: raised-IRQL code and DirectSound's DPC never
-     * run together, as on the console. Without it DirectSound's DPC raced the
-     * main thread's voice-list edits: stopped sounds were never retired, a
-     * later StopEx waited for ever, and race sound stuttered.
-     * RECOMP_DISPATCH_GATE=0 turns it off. */
-    if (!getenv("RECOMP_DISPATCH_GATE"))
-        _putenv_s("RECOMP_DISPATCH_GATE", "1");
-    /* The console's frame rate: a 60 Hz guest vblank, and each flip held to
-     * the presentation interval the title sets (one vblank: 60 fps). The game
-     * steps once per frame, so unpaced it runs fast-forward.
-     * RECOMP_FLIP_PACING=0 lets it run unpaced; RECOMP_VBLANK=0 turns
-     * vblanks off. */
-    if (!getenv("RECOMP_FLIP_PACING"))
-        _putenv_s("RECOMP_FLIP_PACING", "1");
-    if (!getenv("RECOMP_VBLANK") && strcmp(getenv("RECOMP_FLIP_PACING"), "0"))
-        _putenv_s("RECOMP_VBLANK", "paced");
-    /* The NV2A ack thread sleeps between kickoffs instead of polling: 24% ->
-     * 7% of a core at 60 fps, no cost. Needs a toolkit with
-     * RECOMP_ACK_SLEEP; RECOMP_ACK_SLEEP=0 turns it off. */
-    if (!getenv("RECOMP_ACK_SLEEP"))
-        _putenv_s("RECOMP_ACK_SLEEP", "1");
+    xr_default("RECOMP_USB_PADS", "2", 0);
     /* The attract-mode trailer's stream voice runs dry in about half of all
      * runs; under xemu's rule for an empty segment list it then drops out at
      * every packet to the end of the movie. */
-    if (!getenv("RECOMP_APU_SSL_ADVANCE"))
-        _putenv_s("RECOMP_APU_SSL_ADVANCE", "1");
-    /* No Ethernet cable, so the linked network stack stays idle at boot
-     * (with a link, XNet's DHCP holds the loading screen about 10 s). */
-    if (!getenv("RECOMP_ETH_LINK"))
-        _putenv_s("RECOMP_ETH_LINK", "0");
-    /* The Vulkan renderer (common/d3d). XD3D_RENDERER=nv2a (any other value)
-     * draws with the toolkit's software executor, the reference. */
-    if (!getenv("XD3D_RENDERER"))
-        _putenv_s("XD3D_RENDERER", "vk");
-    if (!headless && !getenv("RECOMP_FB_WINDOW"))
-        _putenv_s("RECOMP_FB_WINDOW", "1");
+    xr_default("RECOMP_APU_SSL_ADVANCE", "1", 0);
+    /* The environment defaults every game shares (static-cling's
+     * xr_defaults.c); set any of them yourself to override. The game steps
+     * once per frame, so without flip pacing it runs fast-forward. The DSP
+     * doorbell (RECOMP_APU_DSP_ACK) is left to the toolkit, which finds it. */
+    xr_defaults_common(headless);
     return bo3_host_main();
 }
 
