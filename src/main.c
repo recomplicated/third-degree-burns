@@ -212,17 +212,6 @@ int main(int argc, char **argv)
         _putenv_s("RECOMP_PB_EXEC", "1");
     else if (!strcmp(getenv("RECOMP_PB_EXEC"), "0"))
         _putenv_s("RECOMP_PB_EXEC", "");
-    /* Keep contiguous blocks off the image's physical pages, as the console's
-     * kernel does (Splinter Cell's push buffer landed on DirectSound's
-     * silence buffer without it). */
-    if (!getenv("RECOMP_CONTIG_AVOID_IMAGE"))
-        _putenv_s("RECOMP_CONTIG_AVOID_IMAGE", "1");
-    /* Reuse freed heap properly (Splinter Cell ran out of heap after a few
-     * loads without it). RECOMP_HEAP_RECLAIM=0 turns it off. */
-    if (!getenv("RECOMP_HEAP_RECLAIM"))
-        _putenv_s("RECOMP_HEAP_RECLAIM", "1");
-    else if (!strcmp(getenv("RECOMP_HEAP_RECLAIM"), "0"))
-        _putenv_s("RECOMP_HEAP_RECLAIM", "");
     /* The one-CPU DISPATCH gate: raised-IRQL code and DirectSound's DPC never
      * run together, as on the console. Without it DirectSound's DPC raced the
      * main thread's voice-list edits: stopped sounds were never retired, a
