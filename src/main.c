@@ -199,10 +199,6 @@ int main(int argc, char **argv)
 
     /* Two pads, for the split-screen modes. */
     xr_default("RECOMP_USB_PADS", "2", 0);
-    /* The attract-mode trailer's stream voice runs dry in about half of all
-     * runs; under xemu's rule for an empty segment list it then drops out at
-     * every packet to the end of the movie. */
-    xr_default("RECOMP_APU_SSL_ADVANCE", "1", 0);
     /* The environment defaults every game shares (static-cling's
      * xr_defaults.c); set any of them yourself to override. The game steps
      * once per frame, so without flip pacing it runs fast-forward. The DSP
