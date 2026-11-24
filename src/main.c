@@ -199,6 +199,13 @@ int main(int argc, char **argv)
 
     /* Two pads, for the split-screen modes. */
     xr_default("RECOMP_USB_PADS", "2", 0);
+    /* On the NV2A path, D3D's far-fence wait at Present spins until the
+     * segment scan has run everything queued, and the GPU then starves while
+     * the next frame is made. The DMA walk lets it go on when its fence is
+     * reached; it needs the wake event fence_target() registers. Left alone
+     * with the Vulkan renderer, which has no such wait. */
+    if (getenv("XD3D_RENDERER") && strcmp(getenv("XD3D_RENDERER"), "vk") != 0)
+        xr_default("RECOMP_PB_WALK", "dma", 0);
     /* The environment defaults every game shares (static-cling's
      * xr_defaults.c); set any of them yourself to override. The game steps
      * once per frame, so without flip pacing it runs fast-forward. The DSP
