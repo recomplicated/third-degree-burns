@@ -236,6 +236,14 @@ static int bo3_host_main(void)
     /* NV2A register model + PVIDEO trap (the video overlay); xr_debug's
      * exception handler routes the faults. */
     nv2a_hook_init(g_xbox_mem_offset);
+#ifdef XBOXRECOMP_NV2A_VK
+    /* The toolkit's Vulkan rasteriser, with XD3D_RENDERER=nv2a and
+     * RECOMP_NV2A_VK=1; before the title submits work. */
+    {
+        extern void nv2a_vk_init_from_env(void);
+        nv2a_vk_init_from_env();
+    }
+#endif
 
     /* The APU reads physical RAM, which is mapped at g_xbox_mem_offset. */
     {

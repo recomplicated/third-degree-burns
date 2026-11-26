@@ -56,6 +56,12 @@ file(TO_NATIVE_PATH "${XR_EXTRACTED_DIR}/bo3" _bo3_game_dir)
 string(REPLACE "\\" "\\\\" _bo3_game_dir "${_bo3_game_dir}")
 target_compile_definitions(bo3 PRIVATE BO3_DEFAULT_GAME_DIR="${_bo3_game_dir}")
 
+# A toolkit that has the Vulkan rasteriser, built with -DXBOXRECOMP_NV2A_VK=ON:
+# main.c starts it (the kernel does not).
+if(XBOXRECOMP_NV2A_VK)
+    target_compile_definitions(bo3 PRIVATE XBOXRECOMP_NV2A_VK)
+endif()
+
 if(MSVC)
     target_compile_options(bo3 PRIVATE /W4 /WX- /O2 /bigobj /MP${XR_COMPILE_JOBS})
     # Full debug info for the hand-written code, so a profile or a debugger names its static
