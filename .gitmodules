@@ -1,6 +1,3 @@
 [submodule "common/static-cling"]
 	path = common/static-cling
 	url = https://github.com/rtaranu/static-cling.git
-[submodule "common/d3d"]
-	path = common/d3d
-	url = https://github.com/rtaranu/xbox-d3d-vulkan.git

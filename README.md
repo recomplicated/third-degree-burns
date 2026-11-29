@@ -38,32 +38,24 @@ workspace/
   third-degree-burns/           this repo and its two submodules
   xboxrecomp/                   the toolkit: branch splintercell of the fork
   deps/vulkan/include/          Vulkan-Headers (headers only)
-  deps/glslang-msvc/            glslang, built by common/d3d/tools/build-glslang.ps1
-  deps/XbSymbolDatabase/        Cxbx-Reloaded's XDK signature tables (read as data)
+  deps/imgui/                   Dear ImGui v1.93.0, for the renderer's menu (F1) and panel (F10)
   extracted/bo3/                your own unpacked disc (default.xbe and data)
 ```
 
 ```
 git clone https://github.com/rtaranu/third-degree-burns
 git -C third-degree-burns submodule update --init
-git clone -b splintercell https://github.com/rtaranu/xboxrecomp xboxrecomp
+git clone -b integration https://github.com/rtaranu/xboxrecomp xboxrecomp
 git clone https://github.com/KhronosGroup/Vulkan-Headers deps/vulkan
-git clone https://github.com/KhronosGroup/glslang deps/glslang-src
-git clone https://github.com/Cxbx-Reloaded/XbSymbolDatabase deps/XbSymbolDatabase
+git clone -b v1.93.0 https://github.com/ocornut/imgui deps/imgui
 ```
 
-- Two submodules, fetched by `git submodule update --init`. Don't add
-  `--recursive`: that also pulls the sample projects of AMD's FSR, about
-  2 GB. The renderer fetches the third-party code it needs itself, when
-  CMake configures.
-  - `common/d3d`: the Vulkan renderer,
-    [xbox-d3d-vulkan](https://github.com/rtaranu/xbox-d3d-vulkan).
-  - `common/static-cling`: [Static Cling](https://github.com/rtaranu/static-cling),
-    the regen script, the CMake setup, the playbook and the debugging tools.
+- One submodule, `common/static-cling`:
+  [Static Cling](https://github.com/rtaranu/static-cling), the regen script,
+  the CMake setup, the playbook and the debugging tools.
+- The renderer is the toolkit's pushbuffer Vulkan renderer.
 - `TOOLKIT_COMMIT` pins the toolkit commit; `regen.sh` refuses a different
   one and CMake warns.
-- glslang: `powershell -File common\d3d\tools\build-glslang.ps1 -Deps ..\deps`
-  (about 5 minutes; static MSVC build into `deps/glslang-msvc`).
 
 Then:
 
