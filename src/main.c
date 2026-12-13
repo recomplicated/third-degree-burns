@@ -61,13 +61,6 @@ int recomp_dispatch_init(void);
 #define BO3_D3D_DEVICE  0x0035FB48u
 #define BO3_FENCE_PUT   0x2Cu
 #define BO3_FENCE_GET   0x30u
-/* The miniport (device+0x1C28)'s event at +0x1A4: D3D_BlockOnTime waits on
- * it (KeWaitForSingleObject at 0x003518C9) when the GPU is far behind. */
-#define BO3_WAKE_EVENT  0x1DCCu
-/* The swap counter the XMV player paces on: [device+0x1DE8], which only D3D's
- * vblank handler (sub_00350EC0) increments. The intro movie presents a frame
- * only once that count passes the frame's timestamp. */
-#define BO3_SWAP_COUNT  0x1DE8u
 
 #ifndef BO3_DEFAULT_GAME_DIR
 #define BO3_DEFAULT_GAME_DIR "game\\bo3"
@@ -110,7 +103,6 @@ static BOOL load_xbe(const char *path, void **out_data, size_t *out_size)
  * the device again (Halo did, at boot) would otherwise have the GPU's progress
  * land in the freed word, and the next Present would wait for ever. */
 extern void nv2a_pb_set_semaphore_target(uint32_t guest_va);
-extern void nv2a_pb_set_wake_event(uint32_t guest_va);
 
 static DWORD WINAPI fence_target(LPVOID arg)
 {
@@ -123,10 +115,8 @@ static DWORD WINAPI fence_target(LPVOID arg)
             uint32_t word = *(volatile const uint32_t *)(mem + dev + BO3_FENCE_GET);
             if (word && xr_guest_readable(word, 4) && (word != last_word || dev != last_dev)) {
                 nv2a_pb_set_semaphore_target(word);
-                if (BO3_WAKE_EVENT)
-                    nv2a_pb_set_wake_event(dev + BO3_WAKE_EVENT);
-                fprintf(stderr, "[FENCE] semaphore target 0x%08X, wake event 0x%08X (device 0x%08X)\n",
-                        word, dev + BO3_WAKE_EVENT, dev);
+                fprintf(stderr, "[FENCE] semaphore target 0x%08X (device 0x%08X)\n",
+                        word, dev);
                 last_dev = dev;
                 last_word = word;
             }
@@ -141,10 +131,7 @@ static void fence_start(void)
         fprintf(stderr, "[FENCE] g_pDevice not known yet: no fence registered\n");
         return;
     }
-    if (getenv("RECOMP_PB_EXEC") && *getenv("RECOMP_PB_EXEC"))
-        CloseHandle(CreateThread(NULL, 0, fence_target, NULL, 0, NULL));
-    else
-        xbox_Nv2aMirrorFence(BO3_D3D_DEVICE, BO3_FENCE_PUT, BO3_FENCE_GET);
+    CloseHandle(CreateThread(NULL, 0, fence_target, NULL, 0, NULL));
 }
 
 /* From the toolkit's nv2a_mmio_hook.h (declared here to keep its platform
@@ -201,8 +188,7 @@ int main(int argc, char **argv)
     xr_default("RECOMP_USB_PADS", "2", 0);
     /* D3D's far-fence wait at Present spins until the segment scan has run
      * everything queued, and the GPU then starves while the next frame is
-     * made. The DMA walk lets it go on when its fence is reached; it needs
-     * the wake event fence_target() registers. */
+     * made. The DMA walk lets it go on when its fence is reached. */
     xr_default("RECOMP_PB_WALK", "dma", 0);
     /* The environment defaults every game shares (static-cling's
      * xr_defaults.c); set any of them yourself to override. The game steps
@@ -263,13 +249,6 @@ static int bo3_host_main(void)
     xbox_kernel_bridge_init();
 
     fence_start();
-    /* Without the vblank handler's swap count the intro movie holds on its
-     * first frame and the boot goes no further. With traps on the title's
-     * own handler counts it, and queues each flip for one exact count: a
-     * second counter makes it miss that count, and the flip never comes. */
-    if (!xbox_Nv2aPgraphTrapOn())
-        xbox_Nv2aFrameCounter(BO3_D3D_DEVICE, BO3_SWAP_COUNT);
-
     g_esp = XBOX_STACK_TOP;
     xr_debug_start();
 
