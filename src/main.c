@@ -264,8 +264,11 @@ static int bo3_host_main(void)
 
     fence_start();
     /* Without the vblank handler's swap count the intro movie holds on its
-     * first frame and the boot goes no further. */
-    xbox_Nv2aFrameCounter(BO3_D3D_DEVICE, BO3_SWAP_COUNT);
+     * first frame and the boot goes no further. With traps on the title's
+     * own handler counts it, and queues each flip for one exact count: a
+     * second counter makes it miss that count, and the flip never comes. */
+    if (!xbox_Nv2aPgraphTrapOn())
+        xbox_Nv2aFrameCounter(BO3_D3D_DEVICE, BO3_SWAP_COUNT);
 
     g_esp = XBOX_STACK_TOP;
     xr_debug_start();
