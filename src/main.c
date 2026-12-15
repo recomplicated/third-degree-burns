@@ -237,9 +237,10 @@ static int bo3_host_main(void)
      * them and quick-reboots at once. BO3_SAVE_DIR picks another folder
      * (parallel test runs each with their own). */
     const char *save_dir = getenv("BO3_SAVE_DIR");
-    if (!save_dir || !*save_dir)
+    if (!save_dir || !*save_dir) {
         save_dir = BO3_SAVE_DIR;
-    CreateDirectoryA("saves", NULL);
+        CreateDirectoryA("saves", NULL);
+    }
     CreateDirectoryA(save_dir, NULL);
     xbox_path_init(game_dir, save_dir);
     xbox_kernel_bridge_init();

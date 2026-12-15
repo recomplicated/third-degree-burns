@@ -83,5 +83,5 @@ Thumbs.db
 # Python bytecode
 __pycache__/
 
-# Written by setup.cmd
-Play.cmd
+# Release zips (common/tools/release.py)
+dist/

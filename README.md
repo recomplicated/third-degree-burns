@@ -26,15 +26,20 @@ executables, assets, or recompiled code derived from them. Everyone builds from
 their **own** disc. `.gitignore` excludes disc images, unpacked discs,
 generated C, build output, saves and screenshots. Never force-add any of them.
 
-## Building without developer tools
+## Playing: the release download
 
-On 64-bit Windows 10 (1803 or later) or 11, drag your disc image onto
-`setup.cmd`, or run `setup.cmd <image or unpacked disc folder>`. It downloads
-a portable compiler (llvm-mingw), CMake, Ninja and the sources it needs into
-`build-portable/`, checks and unpacks the disc, builds the game and writes
-`Play.cmd`. Nothing is installed. Allow about 5 GB of disk. Measured
-2026-12-15 on 16 logical cores, from an unpacked disc and without the
-downloads: 3 min 26 s.
+On 64-bit Windows 10 (1803 or later) or 11, unpack a release zip to its own
+folder on an SSD and drag your disc image onto `setup.cmd` (or run
+`setup.cmd <image or unpacked disc folder>`). It downloads a portable
+compiler (llvm-mingw), CMake and Ninja, about 240 MB, into `build/`, unpacks
+the disc to `game-data/`, builds the game and writes `bo3.cmd`, which starts
+it. Nothing is installed. Allow 5 GB of disk: 2.4 GB for the disc and 1.2 GB
+for `build/`, which can be deleted afterwards. The emulated Xbox hard disk in
+`saves/` says 5 GB, but its files are sparse and take up almost nothing
+(a copy of them may take the full size).
+
+GitHub's "Source code" archives do not build: they lack the submodule and
+the toolkit. `common/tools/release.py` makes the release zip.
 
 ## Building (Windows)
 
