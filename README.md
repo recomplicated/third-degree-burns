@@ -33,7 +33,8 @@ folder on an SSD and drag your disc image onto `setup.cmd` (or run
 `setup.cmd <image or unpacked disc folder>`). It downloads a portable
 compiler (llvm-mingw), CMake and Ninja, about 240 MB, into `build/`, unpacks
 the disc to `game-data/`, builds the game and writes `bo3.cmd`, which starts
-it. Nothing is installed. Allow 5 GB of disk: 2.4 GB for the disc and 1.2 GB
+it. Nothing is installed. It took 5 min 26 s on a Core i7-4790 (2014) with an
+SSD, downloads included (2026-12-15). Allow 5 GB of disk: 2.4 GB for the disc and 1.2 GB
 for `build/`, which can be deleted afterwards. The emulated Xbox hard disk in
 `saves/` says 5 GB, but its files are sparse and take up almost nothing
 (a copy of them may take the full size).

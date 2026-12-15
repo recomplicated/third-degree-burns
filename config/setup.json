@@ -2,5 +2,14 @@
     "name": "Burnout 3: Takedown (Xbox, USA)",
     "id": "bo3",
     "release": "burnout3",
-    "xbe_sha256": "9f497acd82adb8edfb72cc31aeeb35010b45d32b13a3f1fc6540717ff24d13f9"
+    "xbe_sha256": "9f497acd82adb8edfb72cc31aeeb35010b45d32b13a3f1fc6540717ff24d13f9",
+    "reference": {
+        "pc": "Core i7-4790 (4 cores, 2014), 16 GB, SSD",
+        "total": 321,
+        "seconds": {
+            "llvm-mingw": 7, "cmake": 5,
+            "unpack": 9, "disasm": 129, "func_id": 6, "abi_analysis": 3,
+            "recomp": 91, "configure": 3, "compile": 62
+        }
+    }
 }
