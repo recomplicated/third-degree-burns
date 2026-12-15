@@ -5,12 +5,12 @@
     "xbe_sha256": "9f497acd82adb8edfb72cc31aeeb35010b45d32b13a3f1fc6540717ff24d13f9",
     "disk_gb": 5,
     "reference": {
-        "pc": "Core i7-4790 (4 cores, 2014), 16 GB, SSD",
-        "total": 321,
-        "seconds": {
-            "llvm-mingw": 7, "cmake": 5,
-            "unpack": 9, "disasm": 129, "func_id": 6, "abi_analysis": 3,
-            "recomp": 91, "configure": 3, "compile": 62
+        "pc": "Core i7-4790 (2014) with an SSD",
+        "total": "7 min",
+        "steps": {
+            "llvm-mingw": "10 s", "cmake": "10 s", "unpack": "30 s",
+            "disasm": "2 min 30 s", "func_id": "10 s", "recomp": "2 min",
+            "compile": "1 min"
         }
     }
 }
