@@ -82,3 +82,6 @@ Thumbs.db
 
 # Python bytecode
 __pycache__/
+
+# Written by setup.cmd
+Play.cmd

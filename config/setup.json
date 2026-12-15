@@ -1,0 +1,6 @@
+{
+    "name": "Burnout 3: Takedown (Xbox, USA)",
+    "id": "bo3",
+    "exe": "bin/bo3.exe",
+    "xbe_sha256": "9f497acd82adb8edfb72cc31aeeb35010b45d32b13a3f1fc6540717ff24d13f9"
+}

@@ -26,6 +26,16 @@ executables, assets, or recompiled code derived from them. Everyone builds from
 their **own** disc. `.gitignore` excludes disc images, unpacked discs,
 generated C, build output, saves and screenshots. Never force-add any of them.
 
+## Building without developer tools
+
+On 64-bit Windows 10 (1803 or later) or 11, drag your disc image onto
+`setup.cmd`, or run `setup.cmd <image or unpacked disc folder>`. It downloads
+a portable compiler (llvm-mingw), CMake, Ninja and the sources it needs into
+`build-portable/`, checks and unpacks the disc, builds the game and writes
+`Play.cmd`. Nothing is installed. Allow about 5 GB of disk. Measured
+2026-12-15 on 16 logical cores, from an unpacked disc and without the
+downloads: 3 min 26 s.
+
 ## Building (Windows)
 
 Requirements: Visual Studio 2022 (C++ workload, CMake), Python 3 with
