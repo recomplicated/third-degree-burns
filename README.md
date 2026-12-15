@@ -10,7 +10,7 @@ Status: playable in-game.
 
 It shares its toolkit fork, renderer and tools with my other Xbox
 recompilations, through
-[Static Cling](https://github.com/rtaranu/static-cling). It starts
+[xboxrecomp-common](https://github.com/rtaranu/xboxrecomp-common). It starts
 from what [sp00nznet/burnout3](https://github.com/sp00nznet/burnout3) (MIT),
 the first port of this title to xboxrecomp, found: the entry point, D3D's
 fence and swap counter, the seed functions and the boot defaults. That
@@ -60,8 +60,8 @@ git clone -b v1.93.0 https://github.com/ocornut/imgui deps/imgui
 git -C xboxrecomp checkout $(cat third-degree-burns/TOOLKIT_COMMIT)
 ```
 
-- One submodule, `common/static-cling`:
-  [Static Cling](https://github.com/rtaranu/static-cling), the regen script,
+- One submodule, `common`:
+  [xboxrecomp-common](https://github.com/rtaranu/xboxrecomp-common), the regen script,
   the CMake setup, the playbook and the debugging tools.
 - The renderer is the toolkit's pushbuffer Vulkan renderer.
 - `TOOLKIT_COMMIT` pins the toolkit commit; `regen.sh` refuses a different
@@ -84,7 +84,7 @@ Then:
 
 Saves go to `saves\bo3`, an emulated Xbox hard disk.
 
-The bring-up playbook is `common/static-cling/docs/playbook/README.md`.
+The bring-up playbook is `common/docs/playbook/README.md`.
 
 ### Build times
 
