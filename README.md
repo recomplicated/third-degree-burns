@@ -29,10 +29,11 @@ generated C, build output, saves and screenshots. Never force-add any of them.
 ## Playing: the release download
 
 On 64-bit Windows 10 (1803 or later) or 11, unpack a release zip to its own
-folder on an SSD and drag your disc image onto `setup.cmd` (or run
-`setup.cmd <image or unpacked disc folder>`). It downloads a portable
-compiler (llvm-mingw), CMake and Ninja, about 240 MB, into `build/`, unpacks
-the disc to `game-data/` and builds the game: start it with `bin\bo3.exe`.
+folder on an SSD, start `setup.exe` and choose your disc image (or drag it
+onto the window). It downloads a portable compiler (llvm-mingw), CMake and
+Ninja, about 240 MB, into `build/`, unpacks the disc to `game-data/` and
+builds the game: start it with Play, or with the exe named after the game
+next to `setup.exe`, a small launcher that starts `bin\bo3.exe`.
 Nothing is installed. It takes about 7 minutes on a Core i7-4790 (2014)
 with an SSD, plus the downloads. Allow 5 GB of disk: 2.4 GB for the disc and 1.2 GB
 for `build/`, which can be deleted afterwards. The emulated Xbox hard disk in
