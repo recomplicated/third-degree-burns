@@ -6,11 +6,11 @@
     "disk_gb": 5,
     "reference": {
         "pc": "Core i7-4790 (2014) with an SSD",
-        "total": "6 min",
+        "total": "3 min",
         "steps": {
             "llvm-mingw": "10 s", "cmake": "10 s", "unpack": "30 s",
-            "disasm": "2 min 30 s", "func_id": "10 s", "recomp": "30 s",
-            "compile": "1 min"
+            "disasm": "10 s", "func_id": "10 s", "recomp": "30 s",
+            "compile": "1 min 20 s"
         }
     }
 }

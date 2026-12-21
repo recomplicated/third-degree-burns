@@ -34,7 +34,7 @@ onto the window). It downloads a portable compiler (llvm-mingw), CMake and
 Ninja, about 240 MB, into `build/`, unpacks the disc to `game-data/` and
 builds the game: start it with Play, or with the exe named after the game
 next to `setup.exe`, a small launcher that starts `bin\bo3.exe`.
-Nothing is installed. It takes about 7 minutes on a Core i7-4790 (2014)
+Nothing is installed. It takes about 3 minutes on a Core i7-4790 (2014)
 with an SSD, plus the downloads. Allow 5 GB of disk: 2.4 GB for the disc and 1.2 GB
 for `build/`, which can be deleted afterwards. The emulated Xbox hard disk in
 `saves/` says 5 GB, but its files are sparse and take up almost nothing
