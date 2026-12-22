@@ -48,9 +48,9 @@ the toolkit. `common/tools/release.py` makes the release zip.
 
 ## Building (Windows)
 
-Requirements: Visual Studio 2022 (C++ workload, CMake), Rust
-([rustup](https://rustup.rs)), Python 3, Git for Windows (bash), and these
-next to this folder:
+Requirements: Rust ([rustup](https://rustup.rs), with the Visual Studio C++
+build tools it asks for), Python 3, Git for Windows (bash), and these next to
+this folder (the compiler, CMake and Ninja are downloaded in step 3):
 
 ```
 workspace/
@@ -86,9 +86,11 @@ Then:
 2. Back in this folder, generate the C (Git Bash): `./regen.sh --disasm`.
    It runs Python as `py -3`; without the `py` launcher, set `PYTHON` to
    your `python.exe`.
-3. Configure, in a Developer PowerShell for VS 2022 (it has `cmake` on its
-   PATH): `cmake -S . -B build -G "Visual Studio 17 2022" -A x64`
-4. Build, in the same window: `cmake --build build --config Release --parallel 2`
+3. Get the build tools, once: `python common/tools/build.py --get-tools`
+   downloads llvm-mingw, CMake and Ninja, the versions the releases use, into
+   `../deps`.
+4. Build: `python common/tools/build.py`. The first build configures `build/`
+   too.
 5. Run: `bin\bo3.exe` (options: `--headless`, `--game-dir DIR` instead of
    `../extracted/bo3`, `--seconds N`)
 
@@ -110,7 +112,7 @@ lines of C in 24 files.
 | Step | Time |
 |---|---|
 | `./regen.sh` | 28 s |
-| `cmake --build build --config Release --parallel` | 1 min 54 s |
+| `python common/tools/build.py`, everything (2026-12-22) | 41 s |
 
 ## License
 
