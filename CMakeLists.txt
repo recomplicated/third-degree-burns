@@ -68,3 +68,4 @@ set_target_properties(bo3 PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_RELEASE "${BO3_BIN_DIR}"
     RUNTIME_OUTPUT_DIRECTORY_DEBUG   "${BO3_BIN_DIR}"
 )
+xr_textures(bo3 tools/textures/main.c)

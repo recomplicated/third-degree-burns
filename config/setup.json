@@ -4,6 +4,7 @@
     "release": "burnout3",
     "xbe_sha256": "9f497acd82adb8edfb72cc31aeeb35010b45d32b13a3f1fc6540717ff24d13f9",
     "disk_gb": 5,
+    "textures": {"mb": 2000, "time": "about 1 minute on a GeForce RTX 3080, 5 on a Radeon RX 480"},
     "reference": {
         "pc": "Core i7-4790 (2014) with an SSD",
         "total": "3 min",
