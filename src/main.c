@@ -275,6 +275,7 @@ static int bo3_host_main(void)
     xbox_kernel_bridge_init();
 
     fence_start();
+    xr_ready();
     g_esp = XBOX_STACK_TOP;
     xr_debug_start();
 
