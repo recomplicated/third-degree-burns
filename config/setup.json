@@ -1,6 +1,8 @@
 {
     "name": "Burnout 3: Takedown (Xbox, USA)",
     "id": "bo3",
+    "title": "Burnout 3",
+    "title_id": "4541005b",
     "release": "burnout3",
     "xbe_sha256": "9f497acd82adb8edfb72cc31aeeb35010b45d32b13a3f1fc6540717ff24d13f9",
     "disk_gb": 5,
