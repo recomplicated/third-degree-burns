@@ -12,7 +12,7 @@
         "pc": "Core i7-4790 (2014) with an SSD",
         "total": "3 min",
         "steps": {
-            "llvm-mingw": "10 s", "cmake": "10 s", "unpack": "30 s",
+            "unpack": "30 s",
             "disasm": "10 s", "func_id": "10 s", "recomp": "30 s",
             "compile": "1 min 20 s"
         }
