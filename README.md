@@ -44,6 +44,12 @@ It needs a graphics card with `VK_EXT_extended_dynamic_state3`: an NVIDIA GTX
 Every movie can be skipped with a button. The original game doesn't allow that
 for some of them, such as the training movies of about two minutes.
 
+The launcher's **Mods** tab has changes to try, all off until you choose them:
+
+- **Increased car detail distance.** The game swaps opponents and traffic for
+  simpler models with distance. This keeps the detailed ones much farther off:
+  three times as far by default, tunable in the game's settings menu.
+
 GitHub's "Source code" archives do not build: they lack the submodule and
 the toolkit. `common/tools/release.py` makes the release zip.
 

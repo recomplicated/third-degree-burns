@@ -114,6 +114,13 @@ void bo3_movie_alone(void);                        /* skip_movies.c */
 
 void sub_000871D0(void) { bo3_movie_alone(); }     /* a movie's screen, mostly the whole picture */
 
+/* ── Mods (config/mods.ini) ──────────────────────────────────────────── */
+
+extern void sub_00017450_gen(void);
+void bo3_car_detail(void);                         /* car_detail.c */
+
+void sub_00017450(void) { bo3_car_detail(); }      /* setting up a race's drawing */
+
 /* ── Untranslated instructions ───────────────────────────────────────────
  *
  * The lifter emits RECOMP_UNIMPL(text, va) at every instruction it has no
