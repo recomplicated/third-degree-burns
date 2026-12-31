@@ -42,6 +42,9 @@ for `build/`, which can be deleted afterwards. The emulated Xbox hard disk in
 It needs a graphics card with `VK_EXT_extended_dynamic_state3`: an NVIDIA GTX
 900 series, an AMD RX 400 or newer, with a driver from 2023 or later.
 
+Every movie can be skipped with a button. The original game doesn't allow that
+for some of them, such as the training movies of about two minutes.
+
 GitHub's "Source code" archives do not build: they lack the submodule and
 the toolkit. `common/tools/release.py` makes the release zip.
 

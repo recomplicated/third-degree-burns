@@ -102,6 +102,18 @@ recomp_func_t recomp_lookup_manual(uint32_t xbox_va)
     return (recomp_func_t)0;
 }
 
+/* ── Skippable movies ────────────────────────────────────────────────── */
+
+extern void sub_000787C0_gen(void);
+void bo3_movie_in_menu(void);                      /* skip_movies.c */
+
+void sub_000787C0(void) { bo3_movie_in_menu(); }   /* a movie's screen, in the menus' frame */
+
+extern void sub_000871D0_gen(void);
+void bo3_movie_alone(void);                        /* skip_movies.c */
+
+void sub_000871D0(void) { bo3_movie_alone(); }     /* a movie's screen, mostly the whole picture */
+
 /* ── Untranslated instructions ───────────────────────────────────────────
  *
  * The lifter emits RECOMP_UNIMPL(text, va) at every instruction it has no
