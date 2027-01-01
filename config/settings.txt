@@ -1,8 +1,8 @@
-setting	fullscreen	-	off	-	Fullscreen	Shortcut: F11 or Alt+Enter.	off=Off	on=On
+setting	fullscreen	-	on	first	Fullscreen	Shortcut: F11 or Alt+Enter.	off=Off	on=On
 setting	widescreen	-	on	-	Widescreen	Runs the game in 16:9, if it supports widescreen.	off=Off	on=On
 setting	vsync	-	on	-	Vsync	Prevents screen tearing.\nOff: less input lag, but the image may tear.	off=Off	on=On
-setting	scale	-	3	first	Internal resolution	Renders the game at a multiple of its original resolution. Higher is sharper, but needs a faster graphics card.	1=1x	2=2x	3=3x	4=4x	5=5x
+setting	scale	-	2	first	Internal resolution	Renders the game at a multiple of its original resolution. Higher is sharper, but needs a faster graphics card.	1=1x	2=2x	3=3x	4=4x	5=5x
 setting	antialiasing	-	off	-	Antialiasing	Smooths jagged edges in 3D scenes.\nMSAA: smooths the edges of objects.\nSSAA: smooths textures too. Best quality, but much slower.	off=Off	msaa2=MSAA 2x	msaa4=MSAA 4x	ssaa2=SSAA 2x	ssaa4=SSAA 4x
 setting	alpha_test_aa	-	sharp	-	Transparency antialiasing	Smooths see-through textures such as leaves, fences and wires. Needs MSAA or SSAA.\nAlpha to coverage (soft): smoothest, but thin details can fade.\nAlpha to coverage (sharp): smooth, and keeps thin details clear.\nSupersampling: tests every sample.	pixel=Off	soft=Alpha to coverage (soft)	sharp=Alpha to coverage (sharp)	sample=Supersampling
-setting	edge_smoothing	-	fxaa	first	Post-process antialiasing	Smooths jagged edges in the final image, including menus and text. Faster than MSAA, and can be combined with it.\nFXAA: fastest, slightly blurry.\nSMAA: sharper than FXAA.	off=Off	fxaa=FXAA	smaa=SMAA
-setting	anisotropy	-	16	first	Anisotropic filtering	Keeps roads, floors and other angled surfaces sharp in the distance.\nOff: uses the game's own filtering.	title=Off	2=2x	4=4x	8=8x	16=16x
+setting	edge_smoothing	-	off	-	Post-process antialiasing	Smooths jagged edges in the final image, including menus and text. Faster than MSAA, and can be combined with it.\nFXAA: fastest, slightly blurry.\nSMAA: sharper than FXAA.	off=Off	fxaa=FXAA	smaa=SMAA
+setting	anisotropy	-	8	first	Anisotropic filtering	Keeps roads, floors and other angled surfaces sharp in the distance.\nOff: uses the game's own filtering.	title=Off	2=2x	4=4x	8=8x	16=16x
