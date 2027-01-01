@@ -3,14 +3,14 @@
 A native PC build of the original Xbox **Burnout 3: Takedown** (USA, Title
 ID 4541005B), produced by statically recompiling the game's `default.xbe`
 with [xboxrecomp](https://github.com/sp00nznet/xboxrecomp)
-(with fixes, on [a fork](https://github.com/rtaranu/xboxrecomp)), drawing
+(with fixes, on [a fork](https://github.com/recomplicated/xboxrecomp)), drawing
 with a Vulkan renderer.
 
 Status: playable in-game.
 
 It shares its toolkit fork, renderer and tools with my other Xbox
 recompilations, through
-[xboxrecomp-common](https://github.com/rtaranu/xboxrecomp-common). It starts
+[xboxrecomp-common](https://github.com/recomplicated/xboxrecomp-common). It starts
 from what [sp00nznet/burnout3](https://github.com/sp00nznet/burnout3) (MIT),
 the first port of this title to xboxrecomp, found: the entry point, D3D's
 fence and swap counter, the seed functions and the boot defaults. That
@@ -39,7 +39,26 @@ deleted afterwards. The emulated Xbox hard disk in
 (a copy of them may take the full size).
 
 It needs a graphics card with `VK_EXT_extended_dynamic_state3`: an NVIDIA GTX
-900 series, an AMD RX 400 or newer, with a driver from 2023 or later.
+900 series, an AMD RX 400 or newer, with a driver from 2023 or later. Tested on
+an RTX 3080, an RX 480 and a Legion Go S.
+
+**Linux, SteamOS and Bazzite:** have Steam with a Proton version installed
+(Library, Tools), then start `setup-linux.sh` from the unpacked zip. It installs
+the game with Proton and adds it to your Steam library. Tested on a PC with
+Bazzite and a Legion Go S with SteamOS. The zip's `README.txt` has the details.
+
+**Updates:** the launcher's Update button installs a new version and keeps your
+saves and settings.
+
+The game starts in fullscreen, at 2x resolution with 8x anisotropic filtering.
+Change that in the launcher's Graphics tab, or in the game with Esc or
+Back + Start.
+
+**Upscaled textures** make roads, cars and signs clearer up close. Press Create
+in the launcher's Textures tab; they are made on your PC from your copy of the
+game and take 2 GB of disk. It takes about 1 minute on a GeForce RTX 3080, 5 on
+a Radeon RX 480 and 7 on a Legion Go S (Z1 Extreme). F7 compares them while you
+play.
 
 Every movie can be skipped with a button. The original game doesn't allow that
 for some of them, such as the training movies of about two minutes.
@@ -64,21 +83,21 @@ workspace/
   third-degree-burns/           this repo and its submodule
   xboxrecomp/                   the toolkit: branch integration of the fork
   deps/vulkan/include/          Vulkan-Headers (headers only)
-  deps/imgui/                   Dear ImGui v1.93.0, for the renderer's menu (F1) and panel (F10)
+  deps/imgui/                   Dear ImGui v1.93.0, for the renderer's menu (Esc) and panel (F10)
   extracted/bo3/                your own unpacked disc (default.xbe and data)
 ```
 
 ```
-git clone https://github.com/rtaranu/third-degree-burns
+git clone https://github.com/recomplicated/third-degree-burns
 git -C third-degree-burns submodule update --init
-git clone -b integration https://github.com/rtaranu/xboxrecomp xboxrecomp
+git clone -b integration https://github.com/recomplicated/xboxrecomp xboxrecomp
 git clone https://github.com/KhronosGroup/Vulkan-Headers deps/vulkan
 git clone -b v1.93.0 https://github.com/ocornut/imgui deps/imgui
 git -C xboxrecomp checkout $(cat third-degree-burns/TOOLKIT_COMMIT)
 ```
 
 - One submodule, `common`:
-  [xboxrecomp-common](https://github.com/rtaranu/xboxrecomp-common), the regen script,
+  [xboxrecomp-common](https://github.com/recomplicated/xboxrecomp-common), the regen script,
   the CMake setup, the playbook and the debugging tools.
 - The renderer is the toolkit's pushbuffer Vulkan renderer.
 - `TOOLKIT_COMMIT` pins the toolkit commit; `regen.sh` refuses a different
