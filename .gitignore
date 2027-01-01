@@ -18,6 +18,7 @@ dumps/
 *.umd
 *.ini
 !config/**/*.ini.example
+!config/mods.ini
 *.bik
 *.xmv
 *.xwb

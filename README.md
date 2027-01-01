@@ -29,19 +29,26 @@ generated C, build output, saves and screenshots. Never force-add any of them.
 ## Playing: the release download
 
 On 64-bit Windows 10 (1803 or later) or 11, unpack a release zip to its own
-folder on an SSD, start `setup.exe` and choose your disc image (or drag it
-onto the window). It downloads a portable compiler (llvm-mingw), CMake and
-Ninja, about 240 MB, into `build/`, unpacks the disc to `game-data/` and
-builds the game: start it with Play, or with the exe named after the game
-next to `setup.exe`, a small launcher that starts `bin\bo3.exe`.
-Nothing is installed. It takes about 3 minutes on a Core i7-4790 (2014)
-with an SSD, plus the downloads. Allow 5 GB of disk: 2.4 GB for the disc and 1.2 GB
-for `build/`, which can be deleted afterwards. The emulated Xbox hard disk in
+folder on an SSD, start `Burnout 3.exe` and choose your disc image (or drag it
+onto the window). It unpacks the disc to `game-data/` and builds the game with the
+compiler that is in the zip (llvm-mingw, with CMake and Ninja). From then on, the same `Burnout 3.exe` starts it.
+Nothing is installed or downloaded. It takes about 3 minutes on a Core i7-4790 (2014)
+with an SSD. Allow 5 GB of disk, 2.4 GB of it for the disc. `build/` can be
+deleted afterwards. The emulated Xbox hard disk in
 `saves/` says 5 GB, but its files are sparse and take up almost nothing
 (a copy of them may take the full size).
 
 It needs a graphics card with `VK_EXT_extended_dynamic_state3`: an NVIDIA GTX
 900 series, an AMD RX 400 or newer, with a driver from 2023 or later.
+
+Every movie can be skipped with a button. The original game doesn't allow that
+for some of them, such as the training movies of about two minutes.
+
+The launcher's **Mods** tab has changes to try, all off until you choose them:
+
+- **Increased car detail distance.** The game swaps opponents and traffic for
+  simpler models with distance. This keeps the detailed ones much farther off:
+  three times as far by default, tunable in the game's settings menu.
 
 GitHub's "Source code" archives do not build: they lack the submodule and
 the toolkit. `common/tools/release.py` makes the release zip.

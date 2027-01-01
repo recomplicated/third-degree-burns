@@ -26,6 +26,8 @@ endif()
 add_executable(bo3
     src/main.c
     src/recomp/recomp_manual.c
+    src/skip_movies.c
+    src/car_detail.c
     ${XR_DEBUG_SOURCES}
     ${BO3_GEN_SOURCES}
 )
@@ -53,7 +55,8 @@ if(MSVC)
     target_compile_options(bo3 PRIVATE /W4 /WX- /O2 /bigobj /MP${XR_COMPILE_JOBS})
     # Full debug info for the hand-written code, so a profile or a debugger names its static
     # functions and data too (the generated functions are all public and named anyway).
-    set_source_files_properties(src/main.c src/recomp/recomp_manual.c
+    set_source_files_properties(src/main.c src/recomp/recomp_manual.c src/skip_movies.c
+        src/car_detail.c
         ${XR_DEBUG_SOURCES} PROPERTIES COMPILE_OPTIONS /Z7)
     target_compile_definitions(bo3 PRIVATE _CRT_SECURE_NO_WARNINGS)
     # Fixed image base so guest memory maps at fixed addresses; no ICF so every
